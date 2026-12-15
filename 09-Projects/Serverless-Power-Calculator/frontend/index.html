@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Casio Power Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <div class="calculator">
+
+            <!-- Calculator Header -->
+            <div class="calculator-header">
+
+                <div class="brand">
+                    CASIO
+                </div>
+
+                <div class="model">
+                    POWER CALCULATOR
+                </div>
+
+            </div>
+
+
+            <!-- Calculator Display -->
+            <div class="display-container">
+
+                <div class="display-label">
+                    CALCULATION OUTPUT
+                </div>
+
+                <div class="display" id="resultDisplay">
+                    0
+                </div>
+
+                <div class="display-status" id="status">
+                    READY
+                </div>
+
+            </div>
+
+
+            <!-- Input Section -->
+            <div class="input-section">
+
+                <label for="base">
+                    BASE
+                </label>
+
+                <input
+                    type="number"
+                    id="base"
+                    placeholder="Enter base"
+                    step="any"
+                >
+
+                <label for="exponent">
+                    EXPONENT
+                </label>
+
+                <input
+                    type="number"
+                    id="exponent"
+                    placeholder="Enter exponent"
+                    step="any"
+                >
+
+            </div>
+
+
+            <!-- Calculator Buttons -->
+            <div class="button-section">
+
+                <button class="button clear" onclick="clearCalculator()">
+                    AC
+                </button>
+
+                <button class="button delete" onclick="clearInputs()">
+                    DEL
+                </button>
+
+                <button class="button calculate" onclick="calculatePower()">
+                    CALCULATE
+                </button>
+
+            </div>
+
+
+            <!-- Calculation Formula -->
+            <div class="formula" id="formula">
+                Enter values to calculate xʸ
+            </div>
+
+
+            <!-- Footer -->
+
+
+        </div>
+
+    </div>
+
+
+    <!-- JavaScript Functionality -->
+    <script>
+
+        function calculatePower() {
+
+            const baseInput = document.getElementById("base").value;
+
+            const exponentInput = document.getElementById("exponent").value;
+
+            const resultDisplay = document.getElementById("resultDisplay");
+
+            const status = document.getElementById("status");
+
+            const formula = document.getElementById("formula");
+
+
+            // Validate inputs
+
+            if (baseInput === "" || exponentInput === "") {
+
+                resultDisplay.innerText = "ERROR";
+
+                status.innerText = "MISSING INPUT";
+
+                formula.innerText = "Please enter both values.";
+
+                return;
+            }
+
+
+            const base = Number(baseInput);
+
+            const exponent = Number(exponentInput);
+
+
+            // Calculate power
+
+            const result = Math.pow(base, exponent);
+
+
+            // Validate result
+
+            if (!Number.isFinite(result)) {
+
+                resultDisplay.innerText = "ERROR";
+
+                status.innerText = "INVALID RESULT";
+
+                formula.innerText = "Result is too large or invalid.";
+
+                return;
+            }
+
+
+            // Display result
+
+            resultDisplay.innerText = result.toLocaleString("en-US", {
+                maximumFractionDigits: 10
+            });
+
+            status.innerText = "CALCULATION SUCCESSFUL";
+
+            formula.innerText = `${base} raised to ${exponent} = ${result}`;
+
+        }
+
+
+        // Clear everything
+
+        function clearCalculator() {
+
+            document.getElementById("base").value = "";
+
+            document.getElementById("exponent").value = "";
+
+            document.getElementById("resultDisplay").innerText = "0";
+
+            document.getElementById("status").innerText = "READY";
+
+            document.getElementById("formula").innerText =
+                "Enter values to calculate xʸ";
+
+        }
+
+
+        // Clear input fields
+
+        function clearInputs() {
+
+            document.getElementById("base").value = "";
+
+            document.getElementById("exponent").value = "";
+
+            document.getElementById("resultDisplay").innerText = "0";
+
+            document.getElementById("status").innerText = "READY";
+
+            document.getElementById("formula").innerText =
+                "Enter values to calculate xʸ";
+
+        }
+
+    </script>
+
+</body>
+
+</html>

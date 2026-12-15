@@ -1,0 +1,321 @@
+/* General Page Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #25292b;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* Main Calculator Body */
+
+.page-container {
+    padding: 20px;
+}
+
+.calculator {
+
+    width: 340px;
+
+    padding: 25px;
+
+    background: linear-gradient(
+        145deg,
+        #bfc3c5,
+        #92999c
+    );
+
+    border-radius: 18px;
+
+    border: 2px solid #777e81;
+
+    box-shadow:
+        10px 10px 25px rgba(0, 0, 0, 0.5),
+        inset 2px 2px 5px rgba(255, 255, 255, 0.6);
+
+}
+
+
+/* Header */
+
+.calculator-header {
+    margin-bottom: 22px;
+}
+
+.brand {
+
+    font-size: 27px;
+
+    font-weight: 900;
+
+    font-style: italic;
+
+    letter-spacing: 2px;
+
+    color: #202426;
+
+}
+
+.model {
+
+    font-size: 10px;
+
+    letter-spacing: 3px;
+
+    font-weight: bold;
+
+    color: #42494b;
+
+    margin-top: 4px;
+
+}
+
+
+/* LCD Display */
+
+.display-container {
+
+    background: #788c72;
+
+    border: 5px solid #333a36;
+
+    border-radius: 7px;
+
+    padding: 13px;
+
+    margin-bottom: 25px;
+
+    box-shadow:
+        inset 2px 3px 8px rgba(0, 0, 0, 0.5);
+
+}
+
+.display-label {
+
+    font-size: 9px;
+
+    letter-spacing: 2px;
+
+    color: #26352a;
+
+    margin-bottom: 10px;
+
+    font-weight: bold;
+
+}
+
+.display {
+
+    min-height: 42px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    font-family: monospace;
+
+    font-size: 27px;
+
+    font-weight: bold;
+
+    color: #17251b;
+
+    overflow-wrap: anywhere;
+
+    text-align: right;
+
+}
+
+.display-status {
+
+    font-size: 9px;
+
+    color: #26352a;
+
+    text-align: right;
+
+    margin-top: 7px;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* Input Section */
+
+.input-section {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 9px;
+
+}
+
+.input-section label {
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    color: #242a2c;
+
+    margin-top: 7px;
+
+}
+
+.input-section input {
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 5px;
+
+    border: 2px solid #555d60;
+
+    background: #e4e6e3;
+
+    font-size: 16px;
+
+    color: #202426;
+
+    outline: none;
+
+}
+
+.input-section input:focus {
+
+    border-color: #3f694b;
+
+    box-shadow: 0 0 5px #557b5c;
+
+}
+
+
+/* Buttons */
+
+.button-section {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 22px;
+
+}
+
+.button {
+
+    border: none;
+
+    border-radius: 6px;
+
+    padding: 13px 10px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 0 #25292b,
+        0 5px 8px rgba(0, 0, 0, 0.3);
+
+    transition: 0.1s;
+
+}
+
+.button:active {
+
+    transform: translateY(3px);
+
+    box-shadow: 0 1px 0 #25292b;
+
+}
+
+.clear {
+
+    background: #33393b;
+
+    color: #ffffff;
+
+}
+
+.delete {
+
+    background: #33393b;
+
+    color: #ffffff;
+
+}
+
+.calculate {
+
+    flex: 1;
+
+    background: #354c3b;
+
+    color: #ffffff;
+
+    letter-spacing: 1px;
+
+}
+
+
+/* Formula */
+
+.formula {
+
+    margin-top: 22px;
+
+    padding: 12px;
+
+    background: rgba(40, 48, 43, 0.12);
+
+    border-radius: 5px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: #26302a;
+
+    font-weight: bold;
+
+}
+
+
+/* Footer */
+
+.calculator-footer {
+
+    text-align: center;
+
+    margin-top: 22px;
+
+    font-size: 8px;
+
+    letter-spacing: 1.5px;
+
+    color: #42494b;
+
+    font-weight: bold;
+
+}
