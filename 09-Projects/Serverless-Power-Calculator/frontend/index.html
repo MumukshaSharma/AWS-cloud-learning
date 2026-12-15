@@ -109,108 +109,148 @@
 
 
     <!-- JavaScript Functionality -->
+
     <script>
 
-        function calculatePower() {
-
+        const API_URL =
+            "https://6tynloxsbl.execute-api.ap-south-1.amazonaws.com/calculate";
+    
+        let isCalculating = false;
+    
+        async function calculatePower() {
+    
+            if (isCalculating) return;
+    
             const baseInput = document.getElementById("base").value;
-
             const exponentInput = document.getElementById("exponent").value;
-
+    
             const resultDisplay = document.getElementById("resultDisplay");
-
             const status = document.getElementById("status");
-
             const formula = document.getElementById("formula");
-
-
-            // Validate inputs
-
+            const calculateButton = document.querySelector(".button.calculate");
+    
+            // Validate missing inputs
             if (baseInput === "" || exponentInput === "") {
-
+    
                 resultDisplay.innerText = "ERROR";
-
                 status.innerText = "MISSING INPUT";
-
                 formula.innerText = "Please enter both values.";
-
+    
                 return;
             }
-
-
+    
             const base = Number(baseInput);
-
             const exponent = Number(exponentInput);
-
-
-            // Calculate power
-
-            const result = Math.pow(base, exponent);
-
-
-            // Validate result
-
-            if (!Number.isFinite(result)) {
-
+    
+            // Validate integer inputs
+            if (!Number.isSafeInteger(base) ||
+                !Number.isSafeInteger(exponent)) {
+    
                 resultDisplay.innerText = "ERROR";
-
-                status.innerText = "INVALID RESULT";
-
-                formula.innerText = "Result is too large or invalid.";
-
+                status.innerText = "INVALID INPUT";
+                formula.innerText = "Please enter valid integers.";
+    
                 return;
             }
-
-
-            // Display result
-
-            resultDisplay.innerText = result.toLocaleString("en-US", {
-                maximumFractionDigits: 10
-            });
-
-            status.innerText = "CALCULATION SUCCESSFUL";
-
-            formula.innerText = `${base} raised to ${exponent} = ${result}`;
-
+    
+            // Display loading state
+            isCalculating = true;
+            calculateButton.disabled = true;
+    
+            resultDisplay.innerText = "...";
+            status.innerText = "PROCESSING";
+            formula.innerText = "Connecting to AWS Lambda...";
+    
+            try {
+    
+                // Send request to API Gateway
+                const response = await fetch(API_URL, {
+    
+                    method: "POST",
+    
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+    
+                    body: JSON.stringify({
+                        base: base,
+                        exponent: exponent
+                    })
+    
+                });
+    
+                // Parse API response
+                const data = await response.json();
+    
+                // Handle backend errors
+                if (!response.ok) {
+                    throw new Error(
+                        data.error || "Calculation failed."
+                    );
+                }
+    
+                // Extract result returned by Lambda
+                const result = data.result;
+    
+                if (!Number.isFinite(result)) {
+                    throw new Error("Invalid calculation result.");
+                }
+    
+                // Display result
+                resultDisplay.innerText = result.toLocaleString("en-US", {
+                    maximumSignificantDigits: 15
+                });
+    
+                status.innerText = "CALCULATION SUCCESSFUL";
+    
+                formula.innerText =
+                    `${base} raised to ${exponent} = ${result}`;
+    
+                console.log("AWS Response:", data);
+    
+            } catch (error) {
+    
+                resultDisplay.innerText = "ERROR";
+                status.innerText = "REQUEST FAILED";
+                formula.innerText = error.message;
+    
+                console.error("API Error:", error);
+    
+            } finally {
+    
+                isCalculating = false;
+                calculateButton.disabled = false;
+    
+            }
+    
         }
-
-
+    
+    
         // Clear everything
-
         function clearCalculator() {
-
+    
+            if (isCalculating) return;
+    
             document.getElementById("base").value = "";
-
             document.getElementById("exponent").value = "";
-
             document.getElementById("resultDisplay").innerText = "0";
-
             document.getElementById("status").innerText = "READY";
-
+    
             document.getElementById("formula").innerText =
                 "Enter values to calculate xʸ";
-
+    
         }
-
-
+    
+    
         // Clear input fields
-
         function clearInputs() {
-
-            document.getElementById("base").value = "";
-
-            document.getElementById("exponent").value = "";
-
-            document.getElementById("resultDisplay").innerText = "0";
-
-            document.getElementById("status").innerText = "READY";
-
-            document.getElementById("formula").innerText =
-                "Enter values to calculate xʸ";
-
+    
+            clearCalculator();
+    
         }
-
+    
     </script>
+    
 
 </body>
 
