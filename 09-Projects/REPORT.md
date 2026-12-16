@@ -22,7 +22,7 @@ The frontend is deployed using AWS Amplify Hosting.
 
 ## Live Demo
 
-[Launch Power Calculator]([YOUR_AMPLIFY_WEBSITE_URL](https://aws-cloud-learning3.amplify.app/))
+[Launch Power Calculator](https://aws-cloud-learning3.amplify.app/)
 
 ---
 
